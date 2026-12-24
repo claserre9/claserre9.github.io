@@ -9,6 +9,14 @@ const PATH_FR = "/";
 const PATH_EN = "/en";
 
 
+// Un lien vers une section (#projects) ne doit pas recharger toute la page.
+let shownPath: string | undefined;
+page("*", (context, next) => {
+    if (context.pathname === shownPath) return;
+    shownPath = context.pathname;
+    next();
+});
+
 page("*", logPathMiddleware);
 page(PATH_FR, (context) => renderView(HomeViewModel, context));
 page(PATH_EN, (context) => renderView(HomeViewModel, context));

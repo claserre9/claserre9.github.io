@@ -8,15 +8,15 @@ const TerserPlugin = require("terser-webpack-plugin");
 const fs = require("fs");
 const ts = require("typescript");
 
-// Load the resume templates (plain TS functions) so each page can be prerendered.
+// Load the resume modules (plain TS) so each page can be prerendered.
 // Without this, crawlers and tools that don't run JavaScript only see an empty #app.
-function loadResumes() {
-	const file = path.resolve(__dirname, "src/components/resumes.ts");
+function loadTs(file) {
 	const { outputText } = ts.transpileModule(fs.readFileSync(file, "utf8"), {
 		compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2019 },
 	});
 	const mod = { exports: {} };
-	new Function("module", "exports", outputText)(mod, mod.exports);
+	const requireTs = (name) => loadTs(path.resolve(path.dirname(file), `${name}.ts`));
+	new Function("module", "exports", "require", outputText)(mod, mod.exports, requireTs);
 	return mod.exports;
 }
 
@@ -25,15 +25,20 @@ function prerender(html) {
 		.replace('<span data-bind="text: year"></span>', `<span data-bind="text: year">${new Date().getFullYear()}</span>`);
 }
 
-// Copy the social preview image to the site root, where the og:image tag points.
-class PreviewImagePlugin {
+// Copy src/img to the site: the social preview at the root (og:image), the rest in /img.
+class ImagesPlugin {
 	apply(compiler) {
 		const { Compilation, sources } = compiler.webpack;
-		const file = path.resolve(__dirname, "src/img/preview.jpeg");
-		compiler.hooks.thisCompilation.tap("PreviewImagePlugin", (compilation) => {
+		const dir = path.resolve(__dirname, "src/img");
+		compiler.hooks.thisCompilation.tap("ImagesPlugin", (compilation) => {
 			compilation.hooks.processAssets.tap(
-				{ name: "PreviewImagePlugin", stage: Compilation.PROCESS_ASSETS_STAGE_ADDITIONAL },
-				() => compilation.emitAsset("preview.jpeg", new sources.RawSource(fs.readFileSync(file)))
+				{ name: "ImagesPlugin", stage: Compilation.PROCESS_ASSETS_STAGE_ADDITIONAL },
+				() => {
+					for (const name of fs.readdirSync(dir)) {
+						const target = name === "preview.jpeg" ? name : `img/${name}`;
+						compilation.emitAsset(target, new sources.RawSource(fs.readFileSync(path.join(dir, name))));
+					}
+				}
 			);
 		});
 	}
@@ -49,7 +54,8 @@ module.exports = (env, argv) => {
 		output: path.resolve(__dirname, "dist"), // Build output folder
 	};
 
-	const resumes = loadResumes();
+	const { fr, en, META } = loadTs(path.join(paths.src, "components/content.ts"));
+	const { renderScreen } = loadTs(path.join(paths.src, "components/screen.ts"));
 	const htmlMinify = isProduction
 		? {
 			collapseWhitespace: true,
@@ -68,7 +74,7 @@ module.exports = (env, argv) => {
 			template: path.join(paths.src, "index.html"),
 			filename,
 			lang,
-			seo: resumes.META[lang],
+			seo: META[lang],
 			url: `https://claserre9.github.io/${lang === "en" ? "en/" : ""}`,
 			appHtml: prerender(body),
 			minify: htmlMinify,
@@ -183,9 +189,9 @@ module.exports = (env, argv) => {
 		// Plugins
 		plugins: [
 			// One fully rendered HTML file per language: / (French) and /en/ (English).
-			page("index.html", "fr", resumes.getFrenchResume()),
-			page("en/index.html", "en", resumes.getEnglishResume()),
-			new PreviewImagePlugin(),
+			page("index.html", "fr", renderScreen(fr)),
+			page("en/index.html", "en", renderScreen(en)),
+			new ImagesPlugin(),
 			new MiniCssExtractPlugin({
 				filename: isProduction
 					? "[name].[contenthash].css"

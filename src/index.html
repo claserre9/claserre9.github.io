@@ -1,12 +1,11 @@
 <!DOCTYPE html>
-<html lang="<%= htmlWebpackPlugin.options.lang %>" data-theme="clifford">
+<html lang="<%= htmlWebpackPlugin.options.lang %>">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title><%= htmlWebpackPlugin.options.seo.title %></title>
     <meta name="description" content="<%= htmlWebpackPlugin.options.seo.description %>">
     <meta name="author" content="Clifford Laserre">
-    <meta name="theme-color" content="#222522">
     <link rel="canonical" href="<%= htmlWebpackPlugin.options.url %>">
     <link rel="alternate" hreflang="fr" href="https://claserre9.github.io/">
     <link rel="alternate" hreflang="en" href="https://claserre9.github.io/en/">
@@ -18,13 +17,11 @@
     <meta name="twitter:card" content="summary">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23222522'/%3E%3Ctext x='16' y='21' font-family='Arial,sans-serif' font-size='14' font-weight='700' fill='%23c5f16c' text-anchor='middle'%3ECL%3C/text%3E%3C/svg%3E">
     <script>
-      // Choisir le thème avant l'affichage, pour éviter un flash clair en mode sombre.
-      (function () {
-        var saved = null;
-        try { saved = localStorage.getItem("theme"); } catch (e) {}
-        var dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-        if (dark) document.documentElement.dataset.theme = "clifford-dark";
-      })();
+      // Appliquer le thème enregistré avant l'affichage. Sinon, daisyUI suit le réglage clair/sombre de l'appareil.
+      try {
+        var saved = localStorage.getItem("theme");
+        if (saved) document.documentElement.dataset.theme = saved;
+      } catch (e) {}
     </script>
   </head>
   <body>

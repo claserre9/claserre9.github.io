@@ -1,23 +1,27 @@
 import {BaseViewModel} from "./BaseViewModel";
-import {getFrenchResume, getEnglishResume, META} from "./resumes";
+import {en, fr, META} from "./content";
+import {renderPrint} from "./print";
+import {renderScreen} from "./screen";
 import {observable} from "knockout";
+
+const prefersDark = (): boolean => matchMedia("(prefers-color-scheme: dark)").matches;
 
 export default class HomeViewModel extends BaseViewModel {
     public year = observable(new Date().getFullYear());
-    // Le thème de départ est choisi dans index.html, avant l'affichage de la page.
-    public isDark = observable(document.documentElement.dataset.theme === "clifford-dark");
+    // Le thème enregistré est appliqué dans index.html, avant l'affichage de la page.
+    public theme = observable(document.documentElement.dataset.theme ?? (prefersDark() ? "dark" : "light"));
 
     constructor(context: PageJS.Context | undefined) {
         super(context);
-        const lang = context?.pathname.startsWith("/en") ? "en" : "fr";
-        this.template = lang === "en" ? getEnglishResume() : getFrenchResume();
-        document.documentElement.lang = lang;
-        document.title = META[lang].title;
+        const resume = context?.pathname.startsWith("/en") ? en : fr;
+        this.template = `${renderScreen(resume)}<div class="hidden print:block">${renderPrint(resume)}</div>`;
+        document.documentElement.lang = resume.lang;
+        document.title = META[resume.lang].title;
 
-        this.isDark.subscribe((dark) => {
-            document.documentElement.dataset.theme = dark ? "clifford-dark" : "clifford";
+        this.theme.subscribe((theme) => {
+            document.documentElement.dataset.theme = theme;
             try {
-                localStorage.setItem("theme", dark ? "dark" : "light");
+                localStorage.setItem("theme", theme);
             } catch {
                 // Stockage bloqué par le navigateur : le thème change quand même.
             }
