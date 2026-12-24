@@ -598,7 +598,7 @@ export function getFrenchResume() {
                     <div class="project-title">
                         Knockout JS Scanner
                         <span class="project-year">2024</span>
-                        <a href="https://github.com/claserre9/knockout-js-scanner" target="_blank" class="project-github" title="Voir sur GitHub"><i class="bi bi-github"></i></a>
+                        <a href="https://github.com/claserre9/ko-scanner" target="_blank" class="project-github" title="Voir sur GitHub"><i class="bi bi-github"></i></a>
                     </div>
                     <p class="project-desc">
                         Extension Chrome en TypeScript affichant en temps réel les données Knockout.js liées aux éléments
@@ -928,7 +928,7 @@ export function getEnglishResume() {
                     <div class="project-title">
                         Knockout JS Scanner
                         <span class="project-year">2024</span>
-                        <a href="https://github.com/claserre9/knockout-js-scanner" target="_blank" class="project-github" title="View on GitHub"><i class="bi bi-github"></i></a>
+                        <a href="https://github.com/claserre9/ko-scanner" target="_blank" class="project-github" title="View on GitHub"><i class="bi bi-github"></i></a>
                     </div>
                     <p class="project-desc">
                         A TypeScript Chrome extension that surfaces Knockout.js bound data for any selected
