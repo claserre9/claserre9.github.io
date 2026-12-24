@@ -1,0 +1,73 @@
+@import "tailwindcss" source(none);
+@source "./components";
+@source "./index.html";
+
+@plugin "daisyui" {
+    themes: false;
+    logs: false;
+}
+
+/* Mêmes couleurs que le portfolio claserre9.com. */
+@plugin "daisyui/theme" {
+    name: "clifford";
+    default: true;
+    color-scheme: light;
+    --color-base-100: #f8f9f5;
+    --color-base-200: #eef0e9;
+    --color-base-300: #d9ddd3;
+    --color-base-content: #222522;
+    --color-primary: #c5f16c;
+    --color-primary-content: #222522;
+    --color-secondary: #586852;
+    --color-secondary-content: #ffffff;
+    --color-accent: #c5f16c;
+    --color-accent-content: #222522;
+    --color-neutral: #222522;
+    --color-neutral-content: #f8f9f5;
+    --radius-selector: .25rem;
+    --radius-field: .25rem;
+    --radius-box: .5rem;
+    --border: 1px;
+    --depth: 0;
+    --noise: 0;
+}
+
+@plugin "daisyui/theme" {
+    name: "clifford-dark";
+    color-scheme: dark;
+    --color-base-100: #1b1e1b;
+    --color-base-200: #252925;
+    --color-base-300: #3a403a;
+    --color-base-content: #eceee8;
+    --color-primary: #c5f16c;
+    --color-primary-content: #222522;
+    --color-secondary: #a9bd9f;
+    --color-secondary-content: #1b1e1b;
+    --color-accent: #c5f16c;
+    --color-accent-content: #222522;
+    --color-neutral: #111311;
+    --color-neutral-content: #eceee8;
+    --radius-selector: .25rem;
+    --radius-field: .25rem;
+    --radius-box: .5rem;
+    --border: 1px;
+    --depth: 0;
+    --noise: 0;
+}
+
+:root { font-family: Arial, "Helvetica Neue", sans-serif; }
+
+a:focus-visible, button:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+/* PDF : toujours en clair, texte noir, sur papier Letter (format nord-américain). */
+@page { size: Letter; margin: 12mm; }
+
+@media print {
+    html { font-size: 13.5px; background: #fff; }
+    :root, [data-theme] {
+        color-scheme: light; /* sinon les marges du PDF sont noires en mode sombre */
+        --color-base-100: #fff;
+        --color-base-content: #1a1c1a;
+        --color-secondary: #586852;
+    }
+}

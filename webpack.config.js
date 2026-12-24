@@ -1,6 +1,6 @@
 const path = require("path");
 const HtmlWebpackPlugin = require("html-webpack-plugin");
-const autoprefixer = require("autoprefixer");
+const tailwindcss = require("@tailwindcss/postcss");
 const MiniCssExtractPlugin = require("mini-css-extract-plugin");
 const CssMinimizerPlugin = require("css-minimizer-webpack-plugin");
 const TerserPlugin = require("terser-webpack-plugin");
@@ -68,6 +68,8 @@ module.exports = (env, argv) => {
 			template: path.join(paths.src, "index.html"),
 			filename,
 			lang,
+			seo: resumes.META[lang],
+			url: `https://claserre9.github.io/${lang === "en" ? "en/" : ""}`,
 			appHtml: prerender(body),
 			minify: htmlMinify,
 		});
@@ -107,7 +109,7 @@ module.exports = (env, argv) => {
 				},
 				// SCSS and CSS loader
 				{
-					test: /\.(scss|css)$/,
+					test: /\.css$/,
 					use: [
 						isProduction ? MiniCssExtractPlugin.loader : "style-loader",
 						{
@@ -121,11 +123,10 @@ module.exports = (env, argv) => {
 							options: {
 								sourceMap: !isProduction,
 								postcssOptions: {
-									plugins: [autoprefixer()],
+									plugins: [tailwindcss()],
 								},
 							},
 						},
-						"sass-loader",
 					],
 				},
 			],
@@ -148,7 +149,8 @@ module.exports = (env, argv) => {
 		optimization: {
 			minimize: isProduction,
 			minimizer: [
-				new CssMinimizerPlugin(),
+				// calc: false — cssnano ne comprend pas certains calc() de daisyUI.
+				new CssMinimizerPlugin({ minimizerOptions: { preset: ["default", { calc: false }] } }),
 				new TerserPlugin({
 					terserOptions: {
 						compress: {
@@ -186,8 +188,8 @@ module.exports = (env, argv) => {
 			new PreviewImagePlugin(),
 			new MiniCssExtractPlugin({
 				filename: isProduction
-					? "css/[name].[contenthash].css"
-					: "css/[name].css",
+					? "[name].[contenthash].css"
+					: "[name].css",
 			}),
 		],
 

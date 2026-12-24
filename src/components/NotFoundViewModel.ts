@@ -4,13 +4,13 @@ export default class NotFoundViewModel extends BaseViewModel {
     constructor() {
         super();
         this.template = `
-            <div class="container text-center mt-5">
-                <div class="alert alert-danger" role="alert">
-                    <h1 class="display-4">404 - Page Not Found</h1>
-                    <p class="lead">Sorry, the page you are looking for does not exist.</p>
-                    <a href="/" class="btn btn-primary">Go to Homepage</a>
+            <main class="hero min-h-screen">
+                <div class="hero-content flex-col text-center">
+                    <h1 class="text-4xl font-bold">Page introuvable</h1>
+                    <p lang="en">Sorry, this page does not exist.</p>
+                    <a href="/" class="btn btn-primary">Voir le CV / See the resume</a>
                 </div>
-            </div>
+            </main>
         `;
     }
 }

@@ -1,3 +1,4 @@
+import "./app.css";
 import page from "page";
 import HomeViewModel from "./components/HomeViewModel";
 import NotFoundViewModel from "./components/NotFoundViewModel";
