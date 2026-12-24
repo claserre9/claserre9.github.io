@@ -44,7 +44,7 @@ const fr: Resume = {
     ],
     jobs: [
         {
-            title: "Développeur back-end",
+            title: "Développeur full stack",
             company: "Valnet Inc. — Montréal, QC",
             period: "Mai 2021 – Août 2026",
             points: [
@@ -160,7 +160,7 @@ const en: Resume = {
     ],
     jobs: [
         {
-            title: "Back End Developer",
+            title: "Full Stack Developer",
             company: "Valnet Inc. — Montreal, QC",
             period: "May 2021 – Aug. 2026",
             points: [
