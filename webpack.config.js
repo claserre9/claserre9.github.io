@@ -25,6 +25,20 @@ function prerender(html) {
 		.replace('<span data-bind="text: year"></span>', `<span data-bind="text: year">${new Date().getFullYear()}</span>`);
 }
 
+// Copy the social preview image to the site root, where the og:image tag points.
+class PreviewImagePlugin {
+	apply(compiler) {
+		const { Compilation, sources } = compiler.webpack;
+		const file = path.resolve(__dirname, "src/img/preview.jpeg");
+		compiler.hooks.thisCompilation.tap("PreviewImagePlugin", (compilation) => {
+			compilation.hooks.processAssets.tap(
+				{ name: "PreviewImagePlugin", stage: Compilation.PROCESS_ASSETS_STAGE_ADDITIONAL },
+				() => compilation.emitAsset("preview.jpeg", new sources.RawSource(fs.readFileSync(file)))
+			);
+		});
+	}
+}
+
 module.exports = (env, argv) => {
 	const isProduction = argv.mode === "production";
 
@@ -169,6 +183,7 @@ module.exports = (env, argv) => {
 			// One fully rendered HTML file per language: / (French) and /en/ (English).
 			page("index.html", "fr", resumes.getFrenchResume()),
 			page("en/index.html", "en", resumes.getEnglishResume()),
+			new PreviewImagePlugin(),
 			new MiniCssExtractPlugin({
 				filename: isProduction
 					? "css/[name].[contenthash].css"
