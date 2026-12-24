@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -53,7 +53,7 @@
       
     
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -2684,8 +2684,8 @@
 <h2 id="101-representation-des-chaines">10.1 Représentation des chaînes<a class="headerlink" href="#101-representation-des-chaines" title="Permanent link">&para;</a></h2>
 <p>En assembleur x86 (comme en C), les chaînes sont des séquences d'octets terminées par un <strong>octet nul</strong> (<code>0x00</code>).</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">section</span><span class="w"> </span><span class="nv">.data</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="nf">salut</span><span class="w">  </span><span class="nv">db</span><span class="w"> </span><span class="s">&quot;Bonjour&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="w">       </span><span class="c1">; chaîne null-terminée</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="nf">ligne</span><span class="w">  </span><span class="nv">db</span><span class="w"> </span><span class="s">&quot;Hello&quot;</span><span class="p">,</span><span class="w"> </span><span class="mh">0x0A</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="w">   </span><span class="c1">; avec retour à la ligne</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="nf">salut</span><span class="w">  </span><span class="nv">db</span><span class="w"> </span><span class="s">"Bonjour"</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="w">       </span><span class="c1">; chaîne null-terminée</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="nf">ligne</span><span class="w">  </span><span class="nv">db</span><span class="w"> </span><span class="s">"Hello"</span><span class="p">,</span><span class="w"> </span><span class="mh">0x0A</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="w">   </span><span class="c1">; avec retour à la ligne</span>
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="nf">vide</span><span class="w">   </span><span class="nv">db</span><span class="w"> </span><span class="mi">0</span><span class="w">                  </span><span class="c1">; chaîne vide</span>
 </code></pre></div>
 <hr />
@@ -2743,16 +2743,16 @@
 </code></pre></div>
 <hr />
 <h2 id="104-implementation-de-strlen">10.4 Implémentation de <code>strlen</code><a class="headerlink" href="#104-implementation-de-strlen" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1">; strlen(rdi) — retourne rax = longueur (sans le &#39;\0&#39;)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1">; strlen(rdi) — retourne rax = longueur (sans le '\0')</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nl">strlen:</span>
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="nf">cld</span>
 <a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span><span class="nf">xor</span><span class="w">  </span><span class="nb">rcx</span><span class="p">,</span><span class="w"> </span><span class="nb">rcx</span><span class="w">           </span><span class="c1">; rcx = 0 (compteur)</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">    </span><span class="nf">xor</span><span class="w">  </span><span class="nb">al</span><span class="p">,</span><span class="w"> </span><span class="nb">al</span><span class="w">             </span><span class="c1">; chercher l&#39;octet 0x00</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">    </span><span class="nf">xor</span><span class="w">  </span><span class="nb">al</span><span class="p">,</span><span class="w"> </span><span class="nb">al</span><span class="w">             </span><span class="c1">; chercher l'octet 0x00</span>
 <a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">    </span><span class="nf">mov</span><span class="w">  </span><span class="nb">rdi</span><span class="p">,</span><span class="w"> </span><span class="nb">rdi</span><span class="w">           </span><span class="c1">; (rdi = adresse de la chaîne, déjà en place)</span>
 <a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">    </span><span class="nf">not</span><span class="w">  </span><span class="nb">rcx</span><span class="w">                </span><span class="c1">; rcx = -1 (= 0xFFFFFFFFFFFFFFFF pour repne)</span>
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">    </span><span class="nf">repne</span><span class="w"> </span><span class="nv">scasb</span><span class="w">             </span><span class="c1">; décrémenter rcx jusqu&#39;à trouver al=0</span>
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">    </span><span class="nf">not</span><span class="w">  </span><span class="nb">rcx</span><span class="w">                </span><span class="c1">; rcx = nombre d&#39;octets parcourus (y compris &#39;\0&#39;)</span>
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w">    </span><span class="nf">dec</span><span class="w">  </span><span class="nb">rcx</span><span class="w">                </span><span class="c1">; retirer le &#39;\0&#39;</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">    </span><span class="nf">repne</span><span class="w"> </span><span class="nv">scasb</span><span class="w">             </span><span class="c1">; décrémenter rcx jusqu'à trouver al=0</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">    </span><span class="nf">not</span><span class="w">  </span><span class="nb">rcx</span><span class="w">                </span><span class="c1">; rcx = nombre d'octets parcourus (y compris '\0')</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w">    </span><span class="nf">dec</span><span class="w">  </span><span class="nb">rcx</span><span class="w">                </span><span class="c1">; retirer le '\0'</span>
 <a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="w">    </span><span class="nf">mov</span><span class="w">  </span><span class="nb">rax</span><span class="p">,</span><span class="w"> </span><span class="nb">rcx</span>
 <a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="w">    </span><span class="nf">ret</span>
 </code></pre></div>
@@ -2776,7 +2776,7 @@
 <a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">    </span><span class="nf">lodsb</span><span class="w">                   </span><span class="c1">; al = [rsi], rsi++</span>
 <a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">    </span><span class="nf">stosb</span><span class="w">                   </span><span class="c1">; [rdi] = al, rdi++</span>
 <a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">    </span><span class="nf">test</span><span class="w"> </span><span class="nb">al</span><span class="p">,</span><span class="w"> </span><span class="nb">al</span>
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">    </span><span class="nf">jnz</span><span class="w">  </span><span class="nv">.loop</span><span class="w">              </span><span class="c1">; continuer jusqu&#39;à l&#39;octet nul</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">    </span><span class="nf">jnz</span><span class="w">  </span><span class="nv">.loop</span><span class="w">              </span><span class="c1">; continuer jusqu'à l'octet nul</span>
 <a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="w">    </span><span class="nf">ret</span>
 </code></pre></div>
 <hr />
@@ -2790,7 +2790,7 @@
 <a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">    </span><span class="nf">je</span><span class="w">   </span><span class="nv">.copy</span>
 <a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="w">    </span><span class="nf">inc</span><span class="w">  </span><span class="nb">rdi</span>
 <a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="w">    </span><span class="nf">jmp</span><span class="w">  </span><span class="nv">.find_end</span>
-<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="w">    </span><span class="c1">; 2. Copier src (y compris le &#39;\0&#39; final)</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="w">    </span><span class="c1">; 2. Copier src (y compris le '\0' final)</span>
 <a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="nl">.copy:</span>
 <a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="w">    </span><span class="nf">lodsb</span>
 <a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="w">    </span><span class="nf">stosb</span>
@@ -2804,7 +2804,7 @@
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="nl">memset:</span>
 <a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">    </span><span class="nf">cld</span>
 <a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">    </span><span class="nf">mov</span><span class="w">  </span><span class="nb">al</span><span class="p">,</span><span class="w"> </span><span class="nv">sil</span><span class="w">            </span><span class="c1">; octet à répéter (byte de rsi)</span>
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">    </span><span class="nf">mov</span><span class="w">  </span><span class="nb">rcx</span><span class="p">,</span><span class="w"> </span><span class="nb">rdx</span><span class="w">           </span><span class="c1">; nombre d&#39;octets</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">    </span><span class="nf">mov</span><span class="w">  </span><span class="nb">rcx</span><span class="p">,</span><span class="w"> </span><span class="nb">rdx</span><span class="w">           </span><span class="c1">; nombre d'octets</span>
 <a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">    </span><span class="nf">rep</span><span class="w">  </span><span class="nv">stosb</span><span class="w">              </span><span class="c1">; [rdi+i] = al pour i=0..rcx-1</span>
 <a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="w">    </span><span class="nf">ret</span>
 </code></pre></div>
@@ -2841,7 +2841,7 @@
 <a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="w">    </span><span class="nf">cmp</span><span class="w">  </span><span class="nb">al</span><span class="p">,</span><span class="w"> </span><span class="nb">dl</span>
 <a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="w">    </span><span class="nf">jne</span><span class="w">  </span><span class="nv">.differ</span>
 <a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="w">    </span><span class="nf">test</span><span class="w"> </span><span class="nb">al</span><span class="p">,</span><span class="w"> </span><span class="nb">al</span>
-<a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a><span class="w">    </span><span class="nf">jnz</span><span class="w">  </span><span class="nv">.loop</span><span class="w">              </span><span class="c1">; continuer si pas &#39;\0&#39;</span>
+<a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a><span class="w">    </span><span class="nf">jnz</span><span class="w">  </span><span class="nv">.loop</span><span class="w">              </span><span class="c1">; continuer si pas '\0'</span>
 <a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a><span class="w">    </span><span class="nf">xor</span><span class="w">  </span><span class="nb">rax</span><span class="p">,</span><span class="w"> </span><span class="nb">rax</span><span class="w">           </span><span class="c1">; égaux</span>
 <a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a><span class="w">    </span><span class="nf">ret</span>
 <a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a><span class="nl">.differ:</span>
@@ -2949,10 +2949,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.top", "search.highlight"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.top", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>
