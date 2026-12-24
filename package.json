@@ -9,7 +9,7 @@
     "build:dev": "webpack --mode development",
     "serve:prod": "webpack serve --mode production",
     "build": "webpack --mode production",
-    "deploy": "npm run build && gh-pages -d dist --remove '!(*-tutorial)'"
+    "deploy": "npm run build && gh-pages -d dist --remove '*.{html,js,css}'"
   },
   "dependencies": {
     "knockout": "^3.5.1",
