@@ -60,7 +60,7 @@ const fr: Resume = {
             ],
         },
         {
-            title: "Technicien en intelligence d’affaires",
+            title: "Technicien en Administration - Intelligence d’affaires",
             company: "CIUSSS du Centre-Sud-de-l’Île-de-Montréal — Montréal, QC",
             period: "Janv. 2020 – Mai 2021",
             points: [
@@ -176,7 +176,7 @@ const en: Resume = {
             ],
         },
         {
-            title: "Business Intelligence Technician",
+            title: "Administrative Technician - Business Intelligence",
             company: "CIUSSS du Centre-Sud-de-l’Île-de-Montréal — Montreal, QC",
             period: "Jan. 2020 – May 2021",
             points: [
