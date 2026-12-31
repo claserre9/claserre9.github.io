@@ -131,6 +131,13 @@ export const fr: Resume = {
             links: [{ label: "Code", url: repo("slim-doctrine-framework") }],
         },
         {
+            name: "Telegram Downloader",
+            image: "/img/telegram-downloader.jpg",
+            description: "Application locale pour parcourir et archiver les médias de ses conversations Telegram : aperçus photo/vidéo, téléchargements ZIP, commandes avec reprise après interruption et export des messages en JSONL. Interface React, API PHP/Slim et installation avec Docker Compose.",
+            tags: ["PHP", "React", "Slim", "Symfony Console", "MadelineProto", "Docker"],
+            links: [{ label: "GitHub", url: repo("telegram-downloader") }],
+        },
+        {
             name: "Knockout JS Scanner",
             description: "Extension Chrome qui affiche dans les DevTools les données Knockout.js liées à l’élément sélectionné, pour accélérer le débogage.",
             tags: ["TypeScript", "Chrome Extension"],
@@ -257,6 +264,13 @@ export const en: Resume = {
             description: "A PHP foundation for building APIs with Slim 4, Doctrine, dependency injection, migrations, validation and Docker.",
             tags: ["PHP", "Slim", "Doctrine", "Docker"],
             links: [{ label: "Code", url: repo("slim-doctrine-framework") }],
+        },
+        {
+            name: "Telegram Downloader",
+            image: "/img/telegram-downloader.jpg",
+            description: "A local app for browsing and archiving media from Telegram conversations: photo/video previews, batch ZIP downloads, resumable command-line transfers and JSONL message exports. React interface, PHP/Slim API and Docker Compose setup.",
+            tags: ["PHP", "React", "Slim", "Symfony Console", "MadelineProto", "Docker"],
+            links: [{ label: "GitHub", url: repo("telegram-downloader") }],
         },
         {
             name: "Knockout JS Scanner",

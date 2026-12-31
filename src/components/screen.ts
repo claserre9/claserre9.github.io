@@ -122,10 +122,10 @@ const renderJob = (job: Job, i: number, last: boolean): string => `
 const host = (url: string): string => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 
 const renderProject = (project: Project): string => `
-    <article class="card bg-base-100 shadow-lg">
+    <article class="card min-w-0 bg-base-100 shadow-lg">
         <figure class="px-4 pt-4">
-            <div class="mockup-browser w-full border border-base-300 bg-base-200" aria-hidden="true">
-                <div class="mockup-browser-toolbar"><div class="input">${host(project.links[0].url)}</div></div>
+            <div class="mockup-browser min-w-0 w-full border border-base-300 bg-base-200" aria-hidden="true">
+                <div class="mockup-browser-toolbar"><div class="input min-w-0 max-w-[calc(100%-4rem)] truncate">${host(project.links[0].url)}</div></div>
                 <img src="${project.image}" alt="" width="960" height="654" loading="lazy" class="w-full rounded-none">
             </div>
         </figure>
@@ -197,12 +197,12 @@ const renderContact = (r: Resume): string => {
         [URLS.github, "skills", "GitHub"],
     ];
     return `
-    <footer id="contact" class="footer footer-center scroll-mt-20 gap-6 bg-neutral p-10 pb-28 text-neutral-content lg:pb-10">
+    <footer id="contact" class="footer footer-center grid-flow-row grid-cols-1 scroll-mt-20 gap-6 bg-neutral p-10 pb-28 text-neutral-content lg:pb-10">
         <h2 class="text-2xl font-bold">${r.ui.contact}</h2>
         <address class="flex flex-wrap justify-center gap-3 not-italic">
             ${each(links, ([href, name, label], i) => `<a class="btn ${i === 0 ? "btn-primary" : ""}" href="${href}"${href.startsWith("http") ? ` ${external}` : ""}>${icon(name)}${label}</a>`)}
         </address>
-        <p>© <span data-bind="text: year"></span> Clifford Laserre · ${r.ui.references}</p>
+        <p class="block max-w-full">© <span data-bind="text: year"></span> Clifford Laserre · ${r.ui.references}</p>
     </footer>`;
 };
 
@@ -226,7 +226,7 @@ export const renderScreen = (r: Resume): string => `
         </section>
         <section id="projects" class="scroll-mt-20">
             ${sectionTitle("projects", r.ui.projects)}
-            <div class="grid gap-8 md:grid-cols-2">${each(r.projects.filter((project) => project.image), renderProject)}</div>
+            <div class="grid grid-cols-1 gap-8 md:grid-cols-2">${each(r.projects.filter((project) => project.image), renderProject)}</div>
             ${renderTools(r)}
         </section>
         <section id="skills" class="scroll-mt-20">
